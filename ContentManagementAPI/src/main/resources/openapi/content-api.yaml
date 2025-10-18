@@ -1,0 +1,78 @@
+openapi: 3.0.3
+info:
+  title: Content Management API
+  version: 1.0.0
+  description: API specification for content management system.
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+tags:
+  - name: Content
+    description: Content Management operations
+
+paths:
+  /v1/content:
+    get:
+      tags:
+        - Content
+      summary: Get contents
+      operationId: get_contents
+      responses:
+        '200':
+          description: Content fetched successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentListModel'
+
+    post:
+      tags:
+        - Content
+      summary: Add new content
+      operationId: add_content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddContentRequestModelVO'
+      responses:
+        '200':
+          description: Content added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentListModel'
+
+components:
+  schemas:
+    ContentListModel:
+      type: array
+      items:
+        $ref: '#/components/schemas/ContentModelVO'
+
+    AddContentRequestModelVO:
+      type: object
+      properties:
+        key:
+          type: string
+        content:
+          type: string
+
+    ContentModelVO:
+      type: object
+      properties:
+        id:
+          type: number
+        data:
+          $ref: '#/components/schemas/ContentDataModelVO'
+
+    ContentDataModelVO:
+      type: object
+      properties:
+        key:
+          type: string
+        content:
+          type: string
